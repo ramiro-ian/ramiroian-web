@@ -70,7 +70,7 @@ header nav{display:flex;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
 <header>
  <a href="#top" data-go="top">Ramiro Ian</a>
  <span class="sp"></span>
- <nav><a href="https://www.instagram.com/ramiroian___" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/5491168969543" target="_blank" rel="noopener">WhatsApp ↗</a><a href="mailto:info@ramiroian.com">Mail ↗</a></nav>
+ <nav><a href="https://www.instagram.com/ramiroian___" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/5491168969543" target="_blank" rel="noopener">WhatsApp ↗</a><a href="mailto:info@ramiroian.com" id="mailBtn" aria-haspopup="true">Mail ↗</a></nav>
 </header>
 
 <style>
@@ -83,6 +83,12 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #gl.grab{cursor:grabbing}
 #tip{position:absolute;z-index:5;pointer-events:none;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s}
 #tip.on{opacity:1}
+#mailMenu{position:fixed;z-index:40;top:54px;right:max(2vw,14px);display:none;flex-direction:column;min-width:190px;padding:6px;border-radius:14px;background:#efeee9;color:#151514;box-shadow:0 10px 30px rgba(0,0,0,.35);font:500 15px/1.2 "Instrument Sans",system-ui,sans-serif}
+#mailMenu.on{display:flex}
+#mailMenu a,#mailMenu button{all:unset;cursor:pointer;padding:11px 12px;border-radius:9px;display:flex;justify-content:space-between;gap:16px}
+#mailMenu a:hover,#mailMenu button:hover{background:rgba(0,0,0,.07)}
+#mailMenu .m{padding:8px 12px 6px;font-size:12px;color:#77766f}
+
 .hero-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px max(2vw,14px);font-size:12px;pointer-events:none}
 .hero-foot>*{pointer-events:auto}
 .hero-foot h1,.hero-foot .loc{font-weight:500;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.3px;margin:0;line-height:1.3}
@@ -96,6 +102,20 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
  <p>Trabajos: María Becerra (visualizers, "Pierdo la cabeza"), Natalia Oreiro gafas × Ranieri (fashion film, DF), Adidas Argentina en Hay Plan (filmmaking), Monster × 9Z × Lanzallamas TV, Deseo Stage en Creamfields Argentina, Premios Ídolo Argentina, Enez 4R con Casa Cinco (producción general), Valen G "Objeto" (DF), Juli Martorell "100xCiento", Marama y Luciano Pereyra "Tal vez remix", Fabro "Cabilla", Farra Podcast.</p>
  <p>Contacto: <a href="mailto:info@ramiroian.com">info@ramiroian.com</a> · <a href="https://www.instagram.com/ramiroian___">Instagram @ramiroian___</a> · <a href="https://wa.me/5491168969543">WhatsApp</a></p>
 </div>
+<div id="mailMenu" role="menu">
+ <div class="m">info@ramiroian.com</div>
+ <a role="menuitem" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@ramiroian.com" target="_blank" rel="noopener">Gmail <span>↗</span></a>
+ <a role="menuitem" href="mailto:info@ramiroian.com">App de mail <span>↗</span></a>
+ <button role="menuitem" type="button" id="mailCopy">Copiar mail <span id="mailCopyOk"></span></button>
+</div>
+<script>
+(()=>{const b=document.getElementById("mailBtn"),m=document.getElementById("mailMenu"),cp=document.getElementById("mailCopy"),ok=document.getElementById("mailCopyOk");
+b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect();m.style.top=(r.bottom+10)+"px";m.classList.toggle("on")});
+document.addEventListener("click",e=>{if(!m.contains(e.target))m.classList.remove("on")});
+m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>m.classList.remove("on"),100)));
+cp.addEventListener("click",async e=>{e.stopPropagation();const t="info@ramiroian.com";try{await navigator.clipboard.writeText(t)}catch(_){const i=document.createElement("input");i.value=t;document.body.appendChild(i);i.select();try{document.execCommand("copy")}catch(__){}i.remove()}ok.textContent="¡Copiado!";setTimeout(()=>{ok.textContent="";m.classList.remove("on")},1200)});
+})();
+</script>
 <section id="top">
  <canvas id="gl" aria-label="Llavero 3D con una handycam, una cabeza con gorra, un exposímetro, una navaja suiza y un celular viejo. Se puede arrastrar."></canvas>
  <div id="nogl">Tu navegador no pudo mostrar el llavero 3D.<br>Igual podés ver los trabajos más abajo.</div>
