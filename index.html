@@ -485,9 +485,9 @@ function carabiner(){
 
 const MOB=cv.clientWidth/Math.max(1,cv.clientHeight)<0.8;
 const CS_=MOB?0.8:1; // escala de los objetos en celular
-let A=MOB?new V(-2.45,6.6,0):new V(-4.4,2.9,0),B=MOB?new V(2.45,6.6,0):new V(4.4,2.9,0);
+let A=MOB?new V(-1.55,6.6,0):new V(-4.4,2.9,0),B=MOB?new V(1.55,6.6,0):new V(4.4,2.9,0);
 const NP=30,rope=[],prev=[],inv=[];
-const segL=A.distanceTo(B)*(MOB?3.1:1.42)/(NP-1);
+const segL=A.distanceTo(B)*(MOB?5.6:1.42)/(NP-1);
 for(let i=0;i<NP;i++){const p=A.clone().lerp(B,i/(NP-1));p.y+=1.2;rope.push(p);prev.push(p.clone());inv.push(i===0||i===NP-1?0:1)}
 const linkGeo=new THREE.TorusGeometry(0.5,0.12,14,36);
 const mkLink=()=>{const m=new THREE.Mesh(linkGeo,chrome);m.castShadow=true;m.receiveShadow=true;S.add(m);return m};
