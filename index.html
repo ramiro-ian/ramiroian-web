@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ramiro Ian</title>
+<title>Ramiro Ian — Realizador audiovisual en Buenos Aires | Dirección de fotografía, producción y filmmaking</title>
+<meta name="description" content="Ramiro Ian es realizador audiovisual en Buenos Aires: director de fotografía (DF), productor, filmmaker y director de videoclips, fashion films y contenido para marcas. María Becerra, Natalia Oreiro, Adidas, Creamfields, Enez 4R.">
+<link rel="canonical" href="https://ramiroian.com/">
+<meta name="author" content="Ramiro Ian">
+<meta name="theme-color" content="#1b1b1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ramiro Ian">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://ramiroian.com/">
+<meta property="og:title" content="Ramiro Ian — Realizador audiovisual">
+<meta property="og:description" content="Dirección de fotografía, producción y filmmaking en Buenos Aires.">
+<meta property="og:image" content="https://ramiroian.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ramiro Ian — Realizador audiovisual">
+<meta name="twitter:description" content="Dirección de fotografía, producción y filmmaking en Buenos Aires.">
+<meta name="twitter:image" content="https://ramiroian.com/og.jpg">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ramiro Ian","url":"https://ramiroian.com/","image":"https://ramiroian.com/og.jpg","jobTitle":"Realizador audiovisual","description":"Director de fotografía, productor y filmmaker en Buenos Aires.","email":"mailto:info@ramiroian.com","address":{"@type":"PostalAddress","addressLocality":"Buenos Aires","addressCountry":"AR"},"knowsAbout":["Dirección de fotografía","Producción audiovisual","Filmmaking","Dirección de videoclips","Fashion film","Contenido para marcas"],"sameAs":["https://www.instagram.com/ramiroian___"]}</script>
 <meta name="claude:search" content="Portfolio web de Ramiro Ian, realizador audiovisual de Buenos Aires. La portada muestra un llavero 3D con objetos de cine (una handycam, una cabeza con gorra, un exposímetro, una navaja suiza y un celular viejo) que se balancean y se pueden agarrar con el mouse. Debajo hay una lista de videoclips con títulos gigantes, filtros por rol, una sección sobre mí y contacto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -57,7 +75,11 @@ header nav{display:flex;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
 
 <style>
 #top{position:relative;height:100svh;min-height:480px;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lbl{position:absolute;z-index:6;pointer-events:none;padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;transform:translate(-50%,0) scale(.9);opacity:0;transition:opacity .35s,transform .35s}
+.lbl.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #gl.grab{cursor:grabbing}
 #tip{position:absolute;z-index:5;pointer-events:none;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s}
 #tip.on{opacity:1}
@@ -68,6 +90,12 @@ header nav{display:flex;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
 .hint{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);transition:opacity .6s;pointer-events:none;text-align:center}
 #nogl{display:none;position:absolute;inset:0;place-items:center;text-align:center;color:var(--mut);padding:20px}
 </style>
+<div class="sr">
+ <h1>Ramiro Ian — Realizador audiovisual en Buenos Aires</h1>
+ <p>Director de fotografía (DF), productor, filmmaker y director. Videoclips, fashion films, contenido para marcas y eventos.</p>
+ <p>Trabajos: María Becerra (visualizers, "Pierdo la cabeza"), Natalia Oreiro gafas × Ranieri (fashion film, DF), Adidas Argentina en Hay Plan (filmmaking), Monster × 9Z × Lanzallamas TV, Deseo Stage en Creamfields Argentina, Premios Ídolo Argentina, Enez 4R con Casa Cinco (producción general), Valen G "Objeto" (DF), Juli Martorell "100xCiento", Marama y Luciano Pereyra "Tal vez remix", Fabro "Cabilla", Farra Podcast.</p>
+ <p>Contacto: <a href="mailto:info@ramiroian.com">info@ramiroian.com</a> · <a href="https://www.instagram.com/ramiroian___">Instagram @ramiroian___</a> · <a href="https://wa.me/5491168969543">WhatsApp</a></p>
+</div>
 <section id="top">
  <canvas id="gl" aria-label="Llavero 3D con una handycam, una cabeza con gorra, un exposímetro, una navaja suiza y un celular viejo. Se puede arrastrar."></canvas>
  <div id="nogl">Tu navegador no pudo mostrar el llavero 3D.<br>Igual podés ver los trabajos más abajo.</div>
@@ -507,10 +535,17 @@ void main(){vec2 fc=vUv*res;vec4 c=texture2D(tD,vUv);vec3 col=c.a>0.?c.rgb/c.a:c
  const sc=new THREE.Scene();sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));PX={rt,u,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1),lm:[0,0]};}catch(e){PX=null}
 function toWorld(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const o=new V();ray.ray.intersectPlane(plane,o);return o}
 function pick(){const hits=ray.intersectObjects(charms.map(c=>c.inner),true);return hits.length?hits[0].object.userData.ci:-1}
+// celular: etiquetas que siguen a cada objeto (al tocarlo y al principio)
+const lbls=coarse?charms.map(c=>{const d=document.createElement("div");d.className="lbl";d.textContent=c.name;cv.parentNode.appendChild(d);return d}):[];
+const lblUntil=charms.map(()=>0);const _bx=new THREE.Box3(),_pv=new V();
+function showLbl(i,ms){if(coarse)lblUntil[i]=ms}
+function updLbls(now){if(!coarse)return;const r=cv.getBoundingClientRect();for(let i=0;i<charms.length;i++){const on=now<lblUntil[i];const d=lbls[i];if(on){_bx.setFromObject(charms[i].inner);_pv.set((_bx.min.x+_bx.max.x)/2,_bx.min.y,(_bx.min.z+_bx.max.z)/2).project(cam);d.style.left=((_pv.x+1)/2*r.width)+"px";d.style.top=((1-_pv.y)/2*r.height+8)+"px"}d.classList.toggle("on",on)}}
+if(coarse){hint.textContent="tocá un objeto y arrastralo";document.addEventListener("touchmove",e=>{if(e.target===cv)e.preventDefault()},{passive:false})}
 cv.addEventListener("pointermove",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}if(coarse&&!drag)ptr=null;if(drag===null){hov=pick();cv.style.cursor=hov>=0?"pointer":"grab";if(hov>=0){const r=cv.getBoundingClientRect();tip.textContent=charms[hov].name;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";tip.classList.add("on")}else tip.classList.remove("on")}else{moved++;tip.classList.remove("on")}});
 cv.addEventListener("pointerleave",()=>{ptr=null;ptrPrev=null;mpx=null;tip.classList.remove("on")});
-cv.addEventListener("pointerdown",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}const i=pick();if(i>=0){drag={i,off:charms[i].p.clone().sub(ptr)};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add("grab");hint.style.opacity=0}});
-cv.addEventListener("pointerup",e=>{if(drag){const c=charms[drag.i];c.pp.lerp(c.p,0.6);if(moved<4){if(!c.role&&c.go)c.go()}drag=null;cv.classList.remove("grab")}if(coarse){mpx=null;ptr=null;ptrPrev=null}});
+cv.addEventListener("pointerdown",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}const i=pick();if(i>=0){showLbl(i,Infinity);drag={i,off:charms[i].p.clone().sub(ptr)};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add("grab");hint.style.opacity=0}});
+cv.addEventListener("pointercancel",()=>{if(drag){showLbl(drag.i,performance.now()+800);drag=null;cv.classList.remove("grab")}ptr=null;ptrPrev=null;mpx=null});
+cv.addEventListener("pointerup",e=>{if(drag){showLbl(drag.i,performance.now()+1600);const c=charms[drag.i];c.pp.lerp(c.p,0.6);if(moved<4){if(!c.role&&c.go)c.go()}drag=null;cv.classList.remove("grab")}if(coarse){mpx=null;ptr=null;ptrPrev=null}});
 
 function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(PX){const v=R.getDrawingBufferSize(new THREE.Vector2());PX.rt.setSize(v.x,v.y);PX.u.res.value.copy(v);PX.u.px.value=Math.round(7*R.getPixelRatio());PX.u.r.value=125*R.getPixelRatio()}cam.aspect=w/h;const need=cam.aspect<0.8?5.3:8.2,fovT=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));const zW=need/2/(fovT*cam.aspect),zH=6.4/2/fovT;const cy=cam.aspect<0.8?0.9:0;cam.position.set(0,-0.2+cy,Math.max(zW,zH));cam.lookAt(0,-0.35+cy,0);cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(cv);resize();
@@ -546,6 +581,7 @@ function render(now){
   c.yawG.rotation.y=c.sy+(c.yawA-c.sy)*al+(reduce?0:Math.sin(T*0.7+c.k)*0.06);
   if(c.inner.userData.pivot)c.inner.userData.pivot.rotation.z=0.3+Math.max(0,Math.sin(T*1.3))**8*-0.28;
  }
+ updLbls(now);
  tiltX+=(tiltT-tiltX)*0.08;
  const PX_ENABLED=false;pxOn+=((PX_ENABLED&&mpx&&!reduce?1:0)-pxOn)*0.12;
  if(pxOn>0.01&&PX){const pr=R.getPixelRatio();PX.u.m.value.set((mpx?mpx[0]:PX.lm[0])*pr,(cv.clientHeight-(mpx?mpx[1]:PX.lm[1]))*pr);if(mpx)PX.lm=mpx;PX.u.on.value=pxOn;PX.u.t.value=T;R.setRenderTarget(PX.rt);R.render(S,cam);R.setRenderTarget(null);R.render(PX.sc,PX.cam)}else R.render(S,cam);
@@ -567,6 +603,7 @@ const _step=step;step=function(){if(dropT!==null&&DROP&&dropT<=DROPN){const k=dr
  setP(1);await new Promise(r=>setTimeout(r,250));
  last=performance.now();acc=0;requestAnimationFrame(render);
  load.classList.add("off");dropT=0;
+ if(coarse)setTimeout(()=>{const t=performance.now();charms.forEach((c,i)=>{if(lblUntil[i]<t)showLbl(i,t+3200+i*120)})},1500);
 })();
 setTimeout(()=>hint.style.opacity=0,7000);
 </script>
