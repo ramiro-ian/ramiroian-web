@@ -99,7 +99,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <section id="top">
  <canvas id="gl" aria-label="Llavero 3D con una handycam, una cabeza con gorra, un exposímetro, una navaja suiza y un celular viejo. Se puede arrastrar."></canvas>
  <div id="nogl">Tu navegador no pudo mostrar el llavero 3D.<br>Igual podés ver los trabajos más abajo.</div>
- <div class="hint mono" id="hint">agarrá un objeto y revoleá</div>
+ <div class="hint mono" id="hint" style="display:none"></div>
  <div id="tip"></div>
  <div class="hero-foot">
   <h1>Realizador audiovisual</h1>
@@ -540,7 +540,7 @@ const lbls=coarse?charms.map(c=>{const d=document.createElement("div");d.classNa
 const lblUntil=charms.map(()=>0);const _bx=new THREE.Box3(),_pv=new V();
 function showLbl(i,ms){if(coarse)lblUntil[i]=ms}
 function updLbls(now){if(!coarse)return;const r=cv.getBoundingClientRect();for(let i=0;i<charms.length;i++){const on=now<lblUntil[i];const d=lbls[i];if(on){_bx.setFromObject(charms[i].inner);_pv.set((_bx.min.x+_bx.max.x)/2,_bx.min.y,(_bx.min.z+_bx.max.z)/2).project(cam);d.style.left=((_pv.x+1)/2*r.width)+"px";d.style.top=((1-_pv.y)/2*r.height+8)+"px"}d.classList.toggle("on",on)}}
-if(coarse){hint.textContent="tocá un objeto y arrastralo";document.addEventListener("touchmove",e=>{if(e.target===cv)e.preventDefault()},{passive:false})}
+if(coarse){document.addEventListener("touchmove",e=>{if(e.target===cv)e.preventDefault()},{passive:false})}
 cv.addEventListener("pointermove",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}if(coarse&&!drag)ptr=null;if(drag===null){hov=pick();cv.style.cursor=hov>=0?"pointer":"grab";if(hov>=0){const r=cv.getBoundingClientRect();tip.textContent=charms[hov].name;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";tip.classList.add("on")}else tip.classList.remove("on")}else{moved++;tip.classList.remove("on")}});
 cv.addEventListener("pointerleave",()=>{ptr=null;ptrPrev=null;mpx=null;tip.classList.remove("on")});
 cv.addEventListener("pointerdown",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}const i=pick();if(i>=0){showLbl(i,Infinity);drag={i,off:charms[i].p.clone().sub(ptr)};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add("grab");hint.style.opacity=0}});
@@ -603,7 +603,6 @@ const _step=step;step=function(){if(dropT!==null&&DROP&&dropT<=DROPN){const k=dr
  setP(1);await new Promise(r=>setTimeout(r,250));
  last=performance.now();acc=0;requestAnimationFrame(render);
  load.classList.add("off");dropT=0;
- if(coarse)setTimeout(()=>{const t=performance.now();charms.forEach((c,i)=>{if(lblUntil[i]<t)showLbl(i,t+3200+i*120)})},1500);
 })();
 setTimeout(()=>hint.style.opacity=0,7000);
 </script>
