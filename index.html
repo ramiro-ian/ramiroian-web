@@ -27,51 +27,14 @@ a{color:inherit}
 <body>
 
 <style>
-#load{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#load{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
 #load.off{opacity:0;visibility:hidden}
-#load .in{width:min(320px,80vw);text-align:center}
-#load canvas{width:min(260px,64vw);aspect-ratio:1;display:block;margin:0 auto 6px}
-#load #prn3{display:none;position:absolute;inset:0;width:100%;height:100%;margin:0}
-#load b{font:400 clamp(34px,6vw,56px)/1 Anton,Impact,sans-serif;letter-spacing:.5px;display:block}
-#load .bar{height:2px;background:var(--line);margin:18px 0 10px;overflow:hidden}
-#load .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-#load small{font-size:13px;color:var(--mut)}
+#load svg{width:44px;height:44px;transform:rotate(-90deg);overflow:visible}
+#load circle{fill:none;stroke-width:2.5}
+#load .tr{stroke:var(--line)}
+#load .pr{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .35s ease-out}
 </style>
-<div id="load" aria-hidden="true"><div class="in"><canvas id="prn" width="520" height="520"></canvas><canvas id="prn3"></canvas><i id="lbar" hidden></i><span id="ltxt" hidden></span></div></div>
-<script>
-{const cv=document.getElementById("prn"),c=cv.getContext("2d"),S=2;c.scale(S,S);
-const col=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||"#ecebe6";
-const mk=f=>{const o=document.createElement("canvas");o.width=o.height=120;const x=o.getContext("2d");x.fillStyle="#000";f(x);return o};
-const rr=(x,a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
-const cut=(x,f)=>{x.globalCompositeOperation="destination-out";f();x.globalCompositeOperation="source-over"};
-const icons=[
- mk(x=>{rr(x,40,4,40,112,12);cut(x,()=>{rr(x,47,18,26,26,3);for(let r=0;r<4;r++)for(let k=0;k<3;k++)rr(x,46+k*10,58+r*12,8,8,2)})}),
- mk(x=>{x.beginPath();x.arc(60,74,38,0,7);x.fill();x.beginPath();x.arc(60,46,36,Math.PI,0);x.fill();rr(x,18,44,96,10,5);cut(x,()=>{rr(x,32,62,24,12,3);rr(x,64,62,24,12,3)})}),
- mk(x=>{rr(x,12,44,82,56,18);rr(x,94,56,18,32,4);rr(x,22,98,20,20,4);cut(x,()=>{rr(x,30,56,34,30,4)})}),
- mk(x=>{rr(x,8,66,104,28,14);x.beginPath();x.moveTo(30,66);x.lineTo(96,40);x.lineTo(100,48);x.lineTo(60,66);x.fill();x.beginPath();x.moveTo(40,66);x.lineTo(78,26);x.lineTo(84,30);x.lineTo(58,66);x.fill();cut(x,()=>{rr(x,52,74,12,12,2)})}),
- mk(x=>{rr(x,34,28,52,90,12);x.beginPath();x.arc(52,28,15,Math.PI,0);x.fill();cut(x,()=>{rr(x,42,50,36,18,3);x.beginPath();x.arc(50,84,6,0,7);x.fill()})})];
-const DUR=0.42,HOLD=0.1,ONE=DUR+HOLD;const t0=performance.now();
-window.__printMin=new Promise(r=>setTimeout(r,ONE*icons.length*1000));
-const L=20,Rt=240,T=18,B=226,bedY=200,ix=70,iy=bedY-120;
-function frame(now){if(window.__stop2d||document.getElementById("load").classList.contains("off"))return;requestAnimationFrame(frame);
- const t=Math.max(0,(now-t0)/1000),n=Math.floor(t/ONE),k=n%icons.length,p=Math.min(1,(t-n*ONE)/DUR);
- const ink=col("--ink"),mut=col("--mut"),ln=col("--line"),bg=col("--bg");
- c.clearRect(0,0,260,260);c.lineWidth=3;c.strokeStyle=ln;c.lineCap="round";
- c.beginPath();c.moveTo(L,B);c.lineTo(L,T);c.lineTo(Rt,T);c.lineTo(Rt,B);c.stroke();
- c.fillStyle=ln;c.fillRect(L+12,B-6,Rt-L-24,6);
- c.fillStyle=mut;c.fillRect(ix-14,bedY,148,5);
- const ic=icons[k];
- const h=Math.round(p*120);
- c.save();c.beginPath();c.rect(ix,bedY-h,120,h);c.clip();c.drawImage(ic,ix,iy);c.globalCompositeOperation="source-in";c.fillStyle=ink;c.fillRect(ix,iy,120,120);c.restore();
- c.save();c.beginPath();c.rect(ix,bedY-h,120,h);c.clip();c.globalAlpha=.18;c.fillStyle=bg;for(let y=bedY-2;y>bedY-h;y-=3)c.fillRect(ix,y,120,1);c.restore();
- const gy=bedY-h-22;c.strokeStyle=mut;c.lineWidth=4;c.beginPath();c.moveTo(L,gy);c.lineTo(Rt,gy);c.stroke();
- const nx=ix+8+(Math.sin(t*38)*0.5+0.5)*104;
- c.fillStyle=ink;c.fillRect(nx-10,gy-9,20,16);c.beginPath();c.moveTo(nx-6,gy+7);c.lineTo(nx+6,gy+7);c.lineTo(nx,gy+16);c.fill();
- if(p<1){c.fillStyle="#d42a20";c.beginPath();c.arc(nx,gy+18,1.8,0,7);c.fill()}
- c.strokeStyle=ln;c.lineWidth=2;c.beginPath();c.moveTo(nx,gy-9);c.quadraticCurveTo(nx+30,T-10,Rt-10,T+4);c.stroke();
-}
-requestAnimationFrame(frame);}
-</script>
+<div id="load" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/><circle class="pr" id="lring" cx="22" cy="22" r="18"/></svg></div>
 
 <style>
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(10px,2.4vw,28px);padding:14px max(2vw,14px);font-weight:500;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.3px;mix-blend-mode:difference;color:#fff}
@@ -163,15 +126,15 @@ window.setFlt=()=>{};window.showView=()=>{};document.querySelectorAll("[data-go]
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-const lbar=document.getElementById("lbar"),load=document.getElementById("load"),ltxt=document.getElementById("ltxt");
-lbar.style.width="30%";
+const load=document.getElementById("load"),lring=document.getElementById("lring");
+const setP=v=>{lring.style.strokeDashoffset=(113.1*(1-v)).toFixed(1)};setP(0.15);
 const fail=()=>{document.getElementById("gl").style.display="none";document.getElementById("nogl").style.display="grid";document.getElementById("hint").style.display="none";load.classList.add("off")};
 let THREE,RoomEnvironment,RoundedBoxGeometry;
 try{
- THREE=await import("three");lbar.style.width="60%";
+ THREE=await import("three");setP(0.45);
  ({RoomEnvironment}=await import("three/addons/environments/RoomEnvironment.js"));
  ({RoundedBoxGeometry}=await import("three/addons/geometries/RoundedBoxGeometry.js"));
- lbar.style.width="80%";
+ setP(0.65);
  await Promise.race([Promise.all([document.fonts.load("700 60px Caveat"),document.fonts.load("400 60px Anton"),document.fonts.load("500 40px 'JetBrains Mono'")]),new Promise(r=>setTimeout(r,1500))]);
 }catch(e){fail();throw e}
 const V=THREE.Vector3;
@@ -492,15 +455,17 @@ function carabiner(){
  g.userData.hang=0.62;g.rotation.z=0;return sh(g);
 }
 
-let A=new V(-4.4,2.9,0),B=new V(4.4,2.9,0);
+const MOB=cv.clientWidth/Math.max(1,cv.clientHeight)<0.8;
+const CS_=MOB?0.8:1; // escala de los objetos en celular
+let A=MOB?new V(-2.45,6.6,0):new V(-4.4,2.9,0),B=MOB?new V(2.45,6.6,0):new V(4.4,2.9,0);
 const NP=30,rope=[],prev=[],inv=[];
-const segL=A.distanceTo(B)*1.42/(NP-1);
+const segL=A.distanceTo(B)*(MOB?3.1:1.42)/(NP-1);
 for(let i=0;i<NP;i++){const p=A.clone().lerp(B,i/(NP-1));p.y+=1.2;rope.push(p);prev.push(p.clone());inv.push(i===0||i===NP-1?0:1)}
 const linkGeo=new THREE.TorusGeometry(0.5,0.12,14,36);
 const mkLink=()=>{const m=new THREE.Mesh(linkGeo,chrome);m.castShadow=true;m.receiveShadow=true;S.add(m);return m};
 const links=[];for(let i=0;i<NP-1;i++)links.push(mkLink());
 const X=new V(1,0,0),q=new THREE.Quaternion(),qr=new THREE.Quaternion(),tmp=new V();
-function orient(m,a,b,roll,L){m.position.copy(a).add(b).multiplyScalar(0.5);tmp.subVectors(b,a);const d=tmp.length()||1e-4;tmp.divideScalar(d);q.setFromUnitVectors(X,tmp);qr.setFromAxisAngle(X,roll);m.quaternion.copy(q).multiply(qr);const sx=L*1.6/1.24,sy=L*0.92/1.24;m.scale.set(sx,sy,sy)}
+function orient(m,a,b,roll,L){m.position.copy(a).add(b).multiplyScalar(0.5);tmp.subVectors(b,a);const d=tmp.length()||1e-4;tmp.divideScalar(d);q.setFromUnitVectors(X,tmp);qr.setFromAxisAngle(X,roll);m.quaternion.copy(q).multiply(qr);const sx=L*1.6/1.24,sy=L*0.92/1.24*(MOB?0.78:1);m.scale.set(sx,sy,sy)}
 
 const defs=[
  {mk:phone,k:5,d:0.3,name:"WhatsApp",go:()=>window.open("https://wa.me/5491168969543","_blank"),yaw:0.2},
@@ -509,7 +474,7 @@ const defs=[
  {mk:knife,k:20,d:0.45,name:"Producción",role:"Producción",yaw:-0.3},
  {mk:meter,k:25,d:0.8,name:"DF",role:"DF",yaw:0.3}
 ];
-const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
+const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();outer.scale.setScalar(CS_);if(MOB)d={...d,d:d.d*0.7};inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
  const yawG=new THREE.Group();yawG.add(inner);if(inner.userData.tilt){const tg=new THREE.Group();tg.rotation.z=inner.userData.tilt;inner.parent.remove(inner);tg.add(inner);yawG.add(tg)}outer.add(yawG);S.add(outer);
  const p=rope[d.k].clone();p.y-=d.d+0.6;
  const sub=[mkLink(),mkLink()];
@@ -523,7 +488,7 @@ function onTilt(e){if(e.gamma==null)return;let gm=e.gamma;const o=(screen.orient
 let gyroAsked=false;function askGyro(){if(gyroAsked)return;gyroAsked=true;const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(r=>{if(r==="granted")addEventListener("deviceorientation",onTilt)}).catch(()=>{})}else if(D)addEventListener("deviceorientation",onTilt)}
 if(coarse){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission!=="function")askGyro();else addEventListener("touchend",askGyro,{once:true})}
 const tip=document.getElementById("tip"),hint=document.getElementById("hint");
-let PX=null;try{const rt=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:4});
+let PX=null;if(0)try{const rt=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:4});
  const u={tD:{value:rt.texture},res:{value:new THREE.Vector2(2,2)},m:{value:new THREE.Vector2(-999,-999)},r:{value:120},px:{value:7},on:{value:0},t:{value:0},ex:{value:R.toneMappingExposure}};
  const mat=new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,blending:THREE.NoBlending,toneMapped:false,
   vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
@@ -547,11 +512,12 @@ cv.addEventListener("pointerleave",()=>{ptr=null;ptrPrev=null;mpx=null;tip.class
 cv.addEventListener("pointerdown",e=>{ptr=toWorld(e);{const r=cv.getBoundingClientRect();mpx=[e.clientX-r.left,e.clientY-r.top]}const i=pick();if(i>=0){drag={i,off:charms[i].p.clone().sub(ptr)};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add("grab");hint.style.opacity=0}});
 cv.addEventListener("pointerup",e=>{if(drag){const c=charms[drag.i];c.pp.lerp(c.p,0.6);if(moved<4){if(!c.role&&c.go)c.go()}drag=null;cv.classList.remove("grab")}if(coarse){mpx=null;ptr=null;ptrPrev=null}});
 
-function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(PX){const v=R.getDrawingBufferSize(new THREE.Vector2());PX.rt.setSize(v.x,v.y);PX.u.res.value.copy(v);PX.u.px.value=Math.round(7*R.getPixelRatio());PX.u.r.value=125*R.getPixelRatio()}cam.aspect=w/h;const need=cam.aspect<0.8?5.6:8.2,fovT=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));const zW=need/2/(fovT*cam.aspect),zH=6.4/2/fovT;cam.position.set(0,-0.2,Math.max(zW,zH));cam.lookAt(0,-0.35,0);cam.updateProjectionMatrix()}
+function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(PX){const v=R.getDrawingBufferSize(new THREE.Vector2());PX.rt.setSize(v.x,v.y);PX.u.res.value.copy(v);PX.u.px.value=Math.round(7*R.getPixelRatio());PX.u.r.value=125*R.getPixelRatio()}cam.aspect=w/h;const need=cam.aspect<0.8?5.3:8.2,fovT=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));const zW=need/2/(fovT*cam.aspect),zH=6.4/2/fovT;const cy=cam.aspect<0.8?0.9:0;cam.position.set(0,-0.2+cy,Math.max(zW,zH));cam.lookAt(0,-0.35+cy,0);cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(cv);resize();
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const G=-15,dt=1/60;let acc=0,last=performance.now(),t0=last;
+const G=-15,dt=1/60;const rS=rope.map(p=>p.clone()),rI=rope.map(p=>p.clone());for(const c of charms){c.sp=c.p.clone();c.ip=c.p.clone();c.sy=c.yawA}
+let acc=0,last=performance.now(),t0=last;
 function step(){
  const g=G*dt*dt;
  for(let i=0;i<NP;i++){if(!inv[i])continue;const p=rope[i],o=prev[i];const vx=(p.x-o.x)*0.955,vy=(p.y-o.y)*0.955,vz=(p.z-o.z)*0.93;o.copy(p);p.x+=vx+tiltX*g*-0.55;p.y+=vy+g;p.z+=vz-p.z*0.02}
@@ -568,14 +534,16 @@ function render(now){
  requestAnimationFrame(render);
  if(document.hidden||document.body.classList.contains("work")){last=now;return}
  acc+=Math.min(0.05,(now-last)/1000);last=now;
- while(acc>=dt){step();acc-=dt}
- for(let i=0;i<NP-1;i++)orient(links[i],rope[i],rope[i+1],i%2?Math.PI/2:0,segL);
- const T=(now-t0)/1000;
- for(const c of charms){
-  const a=rope[c.k],b=c.p;
+ while(acc>=dt){for(let i=0;i<NP;i++)rS[i].copy(rope[i]);for(const c of charms){c.sp.copy(c.p);c.sy=c.yawA}step();acc-=dt} 
+ const al=acc/dt; 
+ for(let i=0;i<NP;i++)rI[i].lerpVectors(rS[i],rope[i],al); 
+ for(let i=0;i<NP-1;i++)orient(links[i],rI[i],rI[i+1],i%2?Math.PI/2:0,segL); 
+ const T=(now-t0)/1000; 
+ for(const c of charms){ 
+  const a=rI[c.k],b=c.ip.lerpVectors(c.sp,c.p,al);
   const m1=a.clone().lerp(b,0.5);orient(c.sub[0],a,m1,Math.PI/2,c.d*0.5);orient(c.sub[1],m1,b,0,c.d*0.5);
   c.outer.position.copy(b);tmp.subVectors(a,b);c.outer.rotation.z=Math.atan2(-tmp.x,tmp.y);
-  c.yawG.rotation.y=c.yawA+(reduce?0:Math.sin(T*0.7+c.k)*0.06);
+  c.yawG.rotation.y=c.sy+(c.yawA-c.sy)*al+(reduce?0:Math.sin(T*0.7+c.k)*0.06);
   if(c.inner.userData.pivot)c.inner.userData.pivot.rotation.z=0.3+Math.max(0,Math.sin(T*1.3))**8*-0.28;
  }
  tiltX+=(tiltT-tiltX)*0.08;
@@ -586,78 +554,20 @@ for(let i=0;i<240;i++)step();
 const DROP=reduce?0:7,eY=rope[0].y;
 for(const p of rope){p.y+=DROP}for(const p of prev){p.y+=DROP}
 for(const c of charms){c.p.y+=DROP+(reduce?2.2:0);c.pp.copy(c.p)}
-let dropT=null;
-const _step=step;step=function(){if(dropT!==null&&DROP){const k=Math.min(1,(performance.now()-dropT)/1100),e=1-Math.pow(1-k,3),y=eY+DROP*(1-e);rope[0].y=prev[0].y=y;rope[NP-1].y=prev[NP-1].y=y}_step()};
+for(let i=0;i<NP;i++){rS[i].copy(rope[i]);rI[i].copy(rope[i])}for(const c of charms){c.sp.copy(c.p);c.ip.copy(c.p);c.sy=c.yawA}
+let dropT=null;const DROPN=Math.round(1.25/dt);
+const _step=step;step=function(){if(dropT!==null&&DROP&&dropT<=DROPN){const k=dropT/DROPN,e=1-Math.pow(1-k,3),y=eY+DROP*(1-e);rope[0].y=prev[0].y=y;rope[NP-1].y=prev[NP-1].y=y;dropT++}_step()};
 
-async function printLoader(){
- const pc=document.getElementById("prn3");if(reduce||!pc)return;
- let LR;try{LR=new THREE.WebGLRenderer({canvas:pc,antialias:true,alpha:true})}catch(e){return}
- window.__stop2d=1;document.getElementById("prn").style.display="none";pc.style.display="block";ltxt.textContent="imprimiendo el llavero…";
- LR.setPixelRatio(Math.min(devicePixelRatio,2));LR.setSize(pc.clientWidth,pc.clientHeight,false);
- LR.shadowMap.enabled=true;LR.shadowMap.type=THREE.PCFSoftShadowMap;LR.toneMapping=THREE.ACESFilmicToneMapping;LR.toneMappingExposure=1.1;LR.outputColorSpace=THREE.SRGBColorSpace;LR.localClippingEnabled=true;
- const LS=new THREE.Scene();const lpm=new THREE.PMREMGenerator(LR);LS.environment=lpm.fromScene(new RoomEnvironment(),0.04).texture;
- const lc=new THREE.PerspectiveCamera(30,pc.clientWidth/pc.clientHeight,0.5,120);if(lc.aspect<1)lc.fov=30/Math.max(0.55,lc.aspect),lc.updateProjectionMatrix();lc.position.set(0,7.4,33.6);lc.lookAt(0,1.4,0);
- LS.add(new THREE.HemisphereLight(0xffffff,0x5a3030,0.55));
- const kl=new THREE.DirectionalLight(0xfff1e6,2.6);kl.position.set(3,7,4);kl.castShadow=true;kl.shadow.mapSize.set(1024,1024);Object.assign(kl.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:0.5,far:30});kl.shadow.mapSize.set(2048,2048);kl.shadow.radius=5;kl.shadow.bias=-0.0006;kl.shadow.normalBias=0.02;LS.add(kl);
- const rl=new THREE.DirectionalLight(0xffc9b8,1.1);rl.position.set(-5,3,-3);LS.add(rl);
- const fl=new THREE.DirectionalLight(0xffffff,0.45);fl.position.set(-3,1,6);LS.add(fl);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:0.38}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.62;floor.receiveShadow=true;LS.add(floor);
- const P=new THREE.Group();LS.add(P);
- const red=M({color:0xe3241b,roughness:0.24,clearcoat:1,clearcoatRoughness:0.08});
- const redD=M({color:0xb0170f,roughness:0.32,clearcoat:0.9,clearcoatRoughness:0.15});
- const bk=M({color:0x161616,roughness:0.4,clearcoat:0.6});
- const rodM=M({color:0xe2e2e2,metalness:1,roughness:0.18});
- const add=(m,x,y,z,par=P)=>{m.position.set(x,y,z);m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});par.add(m);return m};
- add(box(2.7,0.44,2.4,0.18,red),0,-0.3,0);
- [[-1.12,-1],[1.12,-1],[-1.12,1],[1.12,1]].forEach(([x,z])=>add(cyl(0.11,0.13,0.1,bk,16),x,-0.57,z));
- const sT=tex(256,96,(c,w,h)=>{c.fillStyle="#10160f";c.fillRect(0,0,w,h);c.strokeStyle="#8dff9a";c.lineWidth=4;c.strokeRect(24,34,208,28);c.fillStyle="#8dff9a";c.fillRect(30,40,130,16)});
- const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.74,0.26),new THREE.MeshStandardMaterial({map:sT,emissive:0xffffff,emissiveMap:sT,emissiveIntensity:0.7,roughness:0.2}));scr.position.set(-0.55,-0.3,1.203);P.add(scr);
- const kn=add(cyl(0.12,0.12,0.09,bk,24),0.62,-0.3,1.2);kn.rotation.x=Math.PI/2;
- [-1.18,1.18].forEach(x=>add(box(0.24,2.9,0.32,0.08,red),x,1.3,-0.8));
- add(box(2.6,0.26,0.32,0.1,red),0,2.75,-0.8);
- [-0.98,0.98].forEach(x=>add(cyl(0.035,0.035,2.6,rodM,12),x,1.3,-0.58));
- const sp=add(cyl(0.46,0.46,0.24,redD,48),0,3.25,-0.8);sp.rotation.x=Math.PI/2;
- const spc=add(cyl(0.16,0.16,0.3,bk,24),0,3.25,-0.8);spc.rotation.x=Math.PI/2;
- const bedG=new THREE.Group();P.add(bedG);
- const bT=tex(256,256,(c,w,h)=>{c.fillStyle="#2b2b2e";c.fillRect(0,0,w,h);c.strokeStyle="rgba(255,255,255,.13)";c.lineWidth=2;for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*32,0);c.lineTo(i*32,h);c.stroke();c.beginPath();c.moveTo(0,i*32);c.lineTo(w,i*32);c.stroke()}});
- add(new THREE.Mesh(new RoundedBoxGeometry(2.0,0.08,1.8,3,0.03),M({map:bT,roughness:0.45,metalness:0.3,clearcoat:0.6})),0,-0.04,0,bedG);
- const obj=new THREE.Group();bedG.add(obj);
- const gan=new THREE.Group();P.add(gan);
- add(box(2.2,0.12,0.12,0.04,bk),0,0,-0.58,gan);
- [-1,1].forEach(s=>add(box(0.28,0.28,0.3,0.07,redD),s*0.98,0,-0.58,gan));
- const hG=new THREE.Group();gan.add(hG);
- add(box(0.2,0.14,0.42,0.04,bk),0,0.02,-0.34,hG);
- add(box(0.4,0.36,0.38,0.09,red),0,0.08,0,hG);
- const fan=add(cyl(0.12,0.12,0.03,bk,24),0,0.08,0.2,hG);fan.rotation.x=Math.PI/2;
- const nz=add(new THREE.Mesh(new THREE.ConeGeometry(0.06,0.14,16),M({color:0xd8a443,metalness:1,roughness:0.25})),0,-0.17,0,hG);nz.rotation.x=Math.PI;
- const hot=new THREE.PointLight(0xff6a2a,1.6,1.4);hot.position.set(0,-0.26,0);hG.add(hot);
- const plane=new THREE.Plane(new V(0,-1,0),0);
- const PD=0.62,HD=0.14,ONE=PD+HD,N=charms.length;
- const order=[0,1,2,3,4].filter(i=>i<N);
- const saved=[];
- const prep=i=>{const c=charms[i],inner=c.inner;const sv={inner,parent:inner.parent,pos:inner.position.clone(),rot:inner.rotation.clone(),mats:new Set()};
-  inner.position.set(0,0,0);inner.rotation.set(0,0,0);const w=new THREE.Group();w.add(inner);w.updateMatrixWorld(true);
-  const bb=new THREE.Box3().setFromObject(w),sz=bb.getSize(new V());const sc=1.5/Math.max(sz.x,sz.y,sz.z);w.scale.setScalar(sc);w.updateMatrixWorld(true);
-  const b2=new THREE.Box3().setFromObject(w),cc=b2.getCenter(new V());w.position.set(-cc.x,-b2.min.y,-cc.z);
-  inner.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!sv.mats.has(m)){sv.mats.add(m);m.userData._side=m.side}m.clippingPlanes=[plane];m.clipShadows=true;m.side=THREE.DoubleSide;m.needsUpdate=true})}});
-  sv.w=w;sv.h=(b2.max.y-b2.min.y);sv.half=Math.max(0.2,Math.min(0.9,(b2.max.x-b2.min.x)/2));saved[i]=sv;return sv};
- const unprep=sv=>{sv.mats.forEach(m=>{m.clippingPlanes=null;if(m.userData._side!==undefined){m.side=m.userData._side;delete m.userData._side}m.needsUpdate=true});sv.inner.position.copy(sv.pos);sv.inner.rotation.copy(sv.rot);sv.parent.add(sv.inner);obj.remove(sv.w)};
- let cur=-1,sv=null,st=0,lt=null;
- await new Promise(res=>{
-  const tick=now=>{if(lt!==null)st+=Math.min(0.04,Math.max(0,(now-lt)/1000));lt=now;const t=st,n=Math.floor(t/ONE);
-   if(n>=order.length){if(sv)unprep(sv);res();return}
-   requestAnimationFrame(tick);
-   if(n!==cur){if(sv)unprep(sv);cur=n;sv=prep(order[n]);obj.add(sv.w)}
-   const p=Math.min(1,(t-n*ONE)/PD),e=p<1?p:1;const top=sv.h*e+(p>=1?0.05:0);
-   plane.constant=top;gan.position.y=top+0.3;
-   hG.position.x=p<1?Math.sin(t*26)*sv.half:0;bedG.position.z=p<1?Math.cos(t*19)*0.18:0;
-   P.rotation.y=-0.6+t*0.55;P.position.y=p>=1?Math.sin((t-n*ONE-PD)/HD*Math.PI)*0.04:0;
-   lbar.style.width=(30+70*(n+p)/order.length)+"%";
-   LR.render(LS,lc)};
-  requestAnimationFrame(tick)});
- LR.dispose();try{LR.forceContextLoss()}catch(e){}
-}
-printLoader().catch(e=>console.warn(e)).then(()=>reduce?(window.__printMin||Promise.resolve()):null).then(()=>{lbar.style.width="100%";ltxt.textContent="listo";requestAnimationFrame(render);load.classList.add("off");dropT=performance.now()});
+// arranque: compilar shaders y sombras detrás del círculo, y recién ahí soltar la cadena
+(async()=>{
+ setP(0.8);
+ try{if(R.compileAsync)await R.compileAsync(S,cam);else R.compile(S,cam)}catch(e){try{R.compile(S,cam)}catch(_){}}
+ setP(0.92);
+ R.render(S,cam);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));R.render(S,cam);
+ setP(1);await new Promise(r=>setTimeout(r,250));
+ last=performance.now();acc=0;requestAnimationFrame(render);
+ load.classList.add("off");dropT=0;
+})();
 setTimeout(()=>hint.style.opacity=0,7000);
 </script>
 </body>
