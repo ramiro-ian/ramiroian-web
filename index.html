@@ -506,7 +506,7 @@ const MOB=cv.clientWidth/Math.max(1,cv.clientHeight)<0.8;
 const CS_=MOB?0.8:1; // escala de los objetos en celular
 let A=MOB?new V(-1.55,6.6,0):new V(-4.4,2.9,0),B=MOB?new V(1.55,6.6,0):new V(4.4,2.9,0);
 const NP=30,rope=[],prev=[],inv=[];
-const segL=A.distanceTo(B)*(MOB?5.6:1.42)/(NP-1);
+const segL=A.distanceTo(B)*(MOB?5.85:1.42)/(NP-1);
 for(let i=0;i<NP;i++){const p=A.clone().lerp(B,i/(NP-1));p.y+=1.2;rope.push(p);prev.push(p.clone());inv.push(i===0||i===NP-1?0:1)}
 const linkGeo=new THREE.TorusGeometry(0.5,0.12,14,36);
 const mkLink=()=>{const m=new THREE.Mesh(linkGeo,chrome);m.castShadow=true;m.receiveShadow=true;S.add(m);return m};
@@ -521,7 +521,7 @@ const defs=[
  {mk:knife,k:20,d:0.45,name:"Producción",role:"Producción",yaw:-0.3},
  {mk:meter,k:25,d:0.8,name:"DF",role:"DF",yaw:0.3}
 ];
-const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();outer.scale.setScalar(CS_);if(MOB)d={...d,d:d.d*0.7};inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
+const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();outer.scale.setScalar(CS_);if(MOB){d={...d,d:d.d*0.7};if(i===0)d={...d,k:6,d:0.4,side:-1};if(i===4)d={...d,k:24,d:0.4,side:1}}inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
  const yawG=new THREE.Group();yawG.add(inner);if(inner.userData.tilt){const tg=new THREE.Group();tg.rotation.z=inner.userData.tilt;inner.parent.remove(inner);tg.add(inner);yawG.add(tg)}outer.add(yawG);S.add(outer);
  const p=rope[d.k].clone();p.y-=d.d+0.6;
  const sub=[mkLink(),mkLink()];
@@ -575,7 +575,7 @@ let acc=0,last=performance.now(),t0=last;
 function step(){
  const g=G*dt*dt;
  for(let i=0;i<NP;i++){if(!inv[i])continue;const p=rope[i],o=prev[i];const vx=(p.x-o.x)*0.955,vy=(p.y-o.y)*0.955,vz=(p.z-o.z)*0.93;o.copy(p);p.x+=vx+tiltX*g*-0.55;p.y+=vy+g;p.z+=vz-p.z*0.02}
- for(const c of charms){const p=c.p,o=c.pp;const vx=(p.x-o.x)*0.95,vy=(p.y-o.y)*0.95,vz=(p.z-o.z)*0.93;o.copy(p);p.x+=vx+tiltX*g*-0.66;p.y+=vy+g*1.2;p.z+=vz-p.z*0.03;if(drag&&charms[drag.i]===c&&ptr){tmp.copy(ptr).add(drag.off);tmp.z=0.4;p.lerp(tmp,0.18)}}
+ for(const c of charms){const p=c.p,o=c.pp;const vx=(p.x-o.x)*0.95,vy=(p.y-o.y)*0.95,vz=(p.z-o.z)*0.93;o.copy(p);p.x+=vx+tiltX*g*-0.66;p.y+=vy+g*1.2;p.z+=vz-p.z*0.03;if(c.side)p.x+=c.side*-g*0.55;if(drag&&charms[drag.i]===c&&ptr){tmp.copy(ptr).add(drag.off);tmp.z=0.4;p.lerp(tmp,0.18)}}
  if(ptr&&ptrPrev&&!drag){const dx=ptr.x-ptrPrev.x,dy=ptr.y-ptrPrev.y;const push=(p,r)=>{const d=Math.hypot(p.x-ptr.x,p.y-ptr.y);if(d<r){const f=(1-d/r)*0.05;p.x+=Math.max(-0.03,Math.min(0.03,dx*f));p.y+=Math.max(-0.02,Math.min(0.02,dy*f*0.5))}};rope.forEach(p=>push(p,0.9));charms.forEach(c=>{push(c.p,1.1);c.yawV+=Math.max(-0.006,Math.min(0.006,dx*0.04))*Math.max(0,1-Math.hypot(c.p.x-ptr.x,c.p.y-ptr.y)/1.6)})}
  ptrPrev=ptr?ptr.clone():null;
  for(let it=0;it<20;it++){
