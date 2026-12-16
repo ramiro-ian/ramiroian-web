@@ -515,13 +515,13 @@ const X=new V(1,0,0),q=new THREE.Quaternion(),qr=new THREE.Quaternion(),tmp=new 
 function orient(m,a,b,roll,L){m.position.copy(a).add(b).multiplyScalar(0.5);tmp.subVectors(b,a);const d=tmp.length()||1e-4;tmp.divideScalar(d);q.setFromUnitVectors(X,tmp);qr.setFromAxisAngle(X,roll);m.quaternion.copy(q).multiply(qr);const sx=L*1.6/1.24,sy=L*0.92/1.24*(MOB?0.78:1);m.scale.set(sx,sy,sy)}
 
 const defs=[
- {mk:phone,k:5,d:0.3,name:"WhatsApp",go:()=>window.open("https://wa.me/5491168969543","_blank"),yaw:0.2},
+ {mk:phone,k:20,d:0.3,name:"WhatsApp",go:()=>window.open("https://wa.me/5491168969543","_blank"),yaw:0.2},
  {mk:head,k:10,d:0.34,name:"Dirección",role:"Dirección",yaw:0.15,mass:0.3},
  {mk:handycam,k:15,d:0.42,name:"Filmmaking",role:"Filmmaking",yaw:-0.15,mass:0.25},
- {mk:knife,k:20,d:0.45,name:"Producción",role:"Producción",yaw:-0.3},
+ {mk:knife,k:5,mirror:true,d:0.45,name:"Producción",role:"Producción",yaw:-0.3},
  {mk:meter,k:25,d:0.8,name:"DF",role:"DF",yaw:0.3}
 ];
-const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();outer.scale.setScalar(CS_);if(MOB){d={...d,d:d.d*0.7};if(i===0)d={...d,k:6,d:0.4,side:-1};if(i===4)d={...d,k:24,d:0.4,side:1}}inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
+const charms=defs.map((d,i)=>{const outer=new THREE.Group(),inner=d.mk();outer.scale.setScalar(CS_);if(MOB){d={...d,d:d.d*0.7};if(d.k===5)d={...d,k:6,d:0.3,mobOx:0.3};if(d.k===20)d={...d,d:0.4,side:1};if(d.k===25)d={...d,k:24,d:0.4,side:1}}if(d.mirror){inner.scale.x*=-1;if(inner.userData.ox)inner.userData.ox*=-1;if(inner.userData.tilt)inner.userData.tilt*=-1}if(d.mobOx&&inner.userData.ox)inner.userData.ox*=d.mobOx;inner.position.y=-inner.userData.hang;if(inner.userData.ox)inner.position.x=inner.userData.ox;
  const yawG=new THREE.Group();yawG.add(inner);if(inner.userData.tilt){const tg=new THREE.Group();tg.rotation.z=inner.userData.tilt;inner.parent.remove(inner);tg.add(inner);yawG.add(tg)}outer.add(yawG);S.add(outer);
  const p=rope[d.k].clone();p.y-=d.d+0.6;
  const sub=[mkLink(),mkLink()];
